@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishana Dairy</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f7f8f5;
+    color:#222;
+}
+
+header{
+    background:#174d32;
+    color:white;
+    padding:25px 18px;
+    text-align:center;
+}
+
+header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:15px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:25px 15px;
+}
+
+.section-title{
+    text-align:center;
+    margin:10px 0 25px;
+    font-size:25px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.product{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.product .emoji{
+    font-size:50px;
+    margin-bottom:12px;
+}
+
+.product h3{
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button{
+    border:none;
+    border-radius:8px;
+    padding:11px 18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add{
+    background:#174d32;
+    color:white;
+}
+
+.cart{
+    margin-top:35px;
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.cart h2{
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #ddd;
+    gap:10px;
+}
+
+.qty button{
+    padding:5px 10px;
+    background:#eee;
+}
+
+.total{
+    text-align:right;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:18px;
+}
+
+.order-box{
+    margin-top:25px;
+}
+
+.order-box input,
+.order-box textarea{
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.order-btn{
+    width:100%;
+    background:#25D366;
+    color:white;
+    font-size:17px;
+    margin-top:10px;
+}
+
+.empty{
+    color:#777;
+    text-align:center;
+    padding:10px;
+}
+
+footer{
+    margin-top:40px;
+    background:#174d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥛 Krishana Dairy</h1>
+    <p>Fresh Milk & Quality Dairy Products</p>
+</header>
+
+<div class="container">
+
+<h2 class="section-title">Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+    <div class="emoji">🥛</div>
+    <h3>Buffalo Milk</h3>
+    <p>1 Litre</p>
+    <div class="price">₹70</div>
+    <button class="add" onclick="addToCart('Buffalo Milk 1L',70)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <div class="emoji">🥛</div>
+    <h3>Cow Milk</h3>
+    <p>1 Litre</p>
+    <div class="price">₹60</div>
+    <button class="add" onclick="addToCart('Cow Milk 1L',60)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <div class="emoji">🧀</div>
+    <h3>Fresh Paneer</h3>
+    <p>500 Gram</p>
+    <div class="price">₹200</div>
+    <button class="add" onclick="addToCart('Fresh Paneer 500g',200)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <div class="emoji">🧈</div>
+    <h3>Pure Ghee</h3>
+    <p>500 Gram</p>
+    <div class="price">₹350</div>
+    <button class="add" onclick="addToCart('Pure Ghee 500g',350)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <div class="emoji">🥣</div>
+    <h3>Fresh Curd</h3>
+    <p>500 Gram</p>
+    <div class="price">₹40</div>
+    <button class="add" onclick="addToCart('Fresh Curd 500g',40)">Add to Cart</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 Your Cart</h2>
+
+<div id="cartItems">
+    <div class="empty">Your cart is empty</div>
+</div>
+
+<div class="total">
+    Total: ₹<span id="total">0</span>
+</div>
+
+<div class="order-box">
+
+<h2>📦 Customer Details</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<input type="tel" id="phone" placeholder="Mobile Number">
+
+<textarea id="address" rows="3" placeholder="Delivery Address"></textarea>
+
+<button class="order-btn" onclick="placeOrder()">
+    📲 Place Order on WhatsApp
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 Krishana Dairy | Freshness You Can Trust</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price){
+
+    let item = cart.find(product => product.name === name);
+
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({
+            name:name,
+            price:price,
+            qty:1
+        });
+    }
+
+    displayCart();
+}
+
+function changeQty(index, change){
+
+    cart[index].qty += change;
+
+    if(cart[index].qty <= 0){
+        cart.splice(index,1);
+    }
+
+    displayCart();
+}
+
+function displayCart(){
+
+    let cartItems = document.getElementById("cartItems");
+    let total = 0;
+
+    if(cart.length === 0){
+        cartItems.innerHTML =
+        '<div class="empty">Your cart is empty</div>';
+
+        document.getElementById("total").innerText = "0";
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item,index)=>{
+
+        let itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        cartItems.innerHTML += `
+        <div class="cart-item">
+
+            <div>
+                <strong>${item.name}</strong><br>
+                ₹${item.price} × ${item.qty}
+            </div>
+
+            <div class="qty">
+                <button onclick="changeQty(${index},-1)">−</button>
+                <button onclick="changeQty(${index},1)">+</button>
+            </div>
+
+            <strong>₹${itemTotal}</strong>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function placeOrder(){
+
+    if(cart.length === 0){
+        alert("Please add a product to cart first.");
+        return;
+    }
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    if(name === "" || phone === "" || address === ""){
+        alert("Please fill Name, Mobile Number and Address.");
+        return;
+    }
+
+    let message = "🛒 *NEW ORDER - KRISHANA DAIRY*%0A%0A";
+
+    message += "👤 Name: " + name + "%0A";
+    message += "📱 Mobile: " + phone + "%0A";
+    message += "📍 Address: " + address + "%0A%0A";
+
+    message += "*ORDER DETAILS*%0A";
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        let itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        message += "• " + item.name +
+                   " × " + item.qty +
+                   " = ₹" + itemTotal + "%0A";
+    });
+
+    message += "%0A💰 *TOTAL: ₹" + total + "*";
+
+    let whatsappNumber = "917620545383";
+
+    let whatsappURL =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        message;
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
+</body>
+</html>
